@@ -1,3 +1,9 @@
+## [17.1.8](https://github.com/dargmuesli/jonas-thelemann_stack/compare/17.1.7...17.1.8) (2026-12-09)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([9bbda3c](https://github.com/dargmuesli/jonas-thelemann_stack/commit/9bbda3cbcb2602f2faf8a522a0954e671d63880a))
+
 ## [17.1.7](https://github.com/dargmuesli/jonas-thelemann_stack/compare/17.1.6...17.1.7) (2026-11-30)
 
 ### Bug Fixes
