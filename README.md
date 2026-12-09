@@ -32,3 +32,4 @@ Before making changes, read [CONTRIBUTING.md](CONTRIBUTING.md) for development m
 ## Documentation
 
 - [`artifacts/docs/README.md`](artifacts/docs/README.md): see an overview of all services, secrets, and volumes in the stack (auto-generated)
+- [`docs/postgres-major-upgrade.md`](docs/postgres-major-upgrade.md): move the database to a new PostgreSQL major
