@@ -1,3 +1,13 @@
+## [18.0.0-beta.1](https://github.com/dargmuesli/jonas-thelemann_stack/compare/17.1.8...18.0.0-beta.1) (2026-12-09)
+
+### ⚠ BREAKING CHANGES
+
+* **postgres:** upgrade to v19 (#231)
+
+### Features
+
+* **postgres:** upgrade to v19 ([#231](https://github.com/dargmuesli/jonas-thelemann_stack/issues/231)) ([4fd8942](https://github.com/dargmuesli/jonas-thelemann_stack/commit/4fd89427b9339d5db478bcc7e9927729515ba1bc))
+
 ## [17.1.8](https://github.com/dargmuesli/jonas-thelemann_stack/compare/17.1.7...17.1.8) (2026-12-09)
 
 ### Bug Fixes
