@@ -19,7 +19,7 @@ services:
       POSTGRES_HOST: postgres
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
       POSTGRES_USER_FILE: /run/secrets/postgres-user
-    image: prodrigestivill/postgres-backup-local:18-alpine@sha256:74868950916ef6efe03fa1a3f116d3739b89c24b0f03d4da967b56c44276cf83
+    image: prodrigestivill/postgres-backup-local:19-alpine@sha256:8307d188e229d32aa948927c53c0339f7a4fe807dd2f6003499b27493a525443
     secrets:
       - postgres-backup-db
       - postgres-password
