@@ -1,3 +1,9 @@
+## [18.1.2](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.1.1...18.1.2) (2026-12-10)
+
+### Bug Fixes
+
+* **jobber:** skip unfinished dumps when uploading backups ([#235](https://github.com/dargmuesli/jonas-thelemann_stack/issues/235)) ([6d2d3a4](https://github.com/dargmuesli/jonas-thelemann_stack/commit/6d2d3a4f14016a0bf2b30fef752f4f65bfe839f7))
+
 ## [18.1.1](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.1.0...18.1.1) (2026-12-10)
 
 ### Bug Fixes
