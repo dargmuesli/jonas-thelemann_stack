@@ -1,3 +1,6 @@
+configs:
+  jobber-a718c8e7:
+    file: ./configurations/.jobber
 secrets:
   jobber-aliases:
     # The job scheduler's SMTP client mail alias.
@@ -17,6 +20,13 @@ secrets:
 services:
   jobber:
     # You cannot access the jobber via a web interface.
+    configs:
+      - source: jobber-a718c8e7
+        target: /home/jobberuser/.jobber
+        # jobber refuses a Jobfile its user does not own.
+        uid: "1000"
+        gid: "1000"
+        mode: 0o444
     deploy:
       labels:
         - dargstack.profiles=backup
@@ -32,8 +42,6 @@ services:
         target: /home/jobberuser/.aws/config
       - source: jobber-msmtprc
         target: /etc/msmtprc
-    volumes:
-      - ./configurations/.jobber:/home/jobberuser/.jobber:ro
 x-dargstack:
   secrets:
     jobber-aliases:

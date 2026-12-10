@@ -1,3 +1,6 @@
+configs:
+  postgres-additional-databases-a1f37126:
+    file: ./configurations/docker-entrypoint-initdb.d/additional-databases.sh
 secrets:
   postgres-password:
     # The database default user's password.
@@ -14,6 +17,10 @@ secrets:
 services:
   postgres:
     # You can access the database via `adminer`.
+    configs:
+      - source: postgres-additional-databases-a1f37126
+        target: /docker-entrypoint-initdb.d/additional-databases.sh
+        mode: 0o555
     deploy:
       labels:
         - dargstack.profiles=default,creal,trapparty,nextcloud,backup
@@ -27,7 +34,6 @@ services:
       - postgres-user
     volumes:
       - postgres-data:/var/lib/postgresql/
-      - ./configurations/docker-entrypoint-initdb.d/:/docker-entrypoint-initdb.d/:ro
 volumes:
   postgres-data:
     # The database's data.
