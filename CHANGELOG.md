@@ -1,3 +1,9 @@
+## [18.1.1](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.1.0...18.1.1) (2026-12-10)
+
+### Bug Fixes
+
+* **jobber:** upload backups an hour after the dump ([#233](https://github.com/dargmuesli/jonas-thelemann_stack/issues/233)) ([2f74abf](https://github.com/dargmuesli/jonas-thelemann_stack/commit/2f74abf4c32a3de9e658f5a261a8c1eb719a59f5))
+
 ## [18.1.0](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.0.0...18.1.0) (2026-12-10)
 
 ### Features
