@@ -1,3 +1,9 @@
+## [18.1.0](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.0.0...18.1.0) (2026-12-10)
+
+### Features
+
+* **swarm:** convert file bind mounts to swarm configs ([#234](https://github.com/dargmuesli/jonas-thelemann_stack/issues/234)) ([646bc20](https://github.com/dargmuesli/jonas-thelemann_stack/commit/646bc208e83544b5f0fc302cb745992593834b7a))
+
 ## [18.0.0](https://github.com/dargmuesli/jonas-thelemann_stack/compare/17.1.8...18.0.0) (2026-12-09)
 
 ### ⚠ BREAKING CHANGES
