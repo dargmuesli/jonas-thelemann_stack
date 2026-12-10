@@ -1,6 +1,6 @@
 configs:
   jobber-a718c8e7: (( prune ))
-  jobber-prod-a9a27c95:
+  jobber-prod-876a5c13:
     file: ./configurations/.jobber
   jobber-sink-error-3679a954:
     file: ./configurations/sinks/sentry/error.sh
@@ -11,7 +11,7 @@ configs:
 services:
   jobber:
     configs:
-      - source: jobber-prod-a9a27c95
+      - source: jobber-prod-876a5c13
         target: /home/jobberuser/.jobber
         # jobber refuses a Jobfile its user does not own.
         uid: "1000"
