@@ -1,7 +1,14 @@
+configs:
+  minio-entrypoint-44ef0e39:
+    file: ./configurations/entrypoint.sh
 services:
   minio:
     # You can access the s3 console at [minio.localhost](https://minio.localhost/).
     # You can access the s3 api service at [s3.localhost](https://s3.localhost/) if you want to access via cli from outside the stack.
+    configs:
+      - source: minio-entrypoint-44ef0e39
+        target: /patched-entrypoint.sh
+        mode: 0o555
     entrypoint: /patched-entrypoint.sh
     command: server /data --console-address ":9001"
     deploy:
@@ -28,7 +35,6 @@ services:
     image: minio/minio@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
     volumes:
       - minio-data:/data
-      - ./configurations/entrypoint.sh:/patched-entrypoint.sh
 volumes:
   minio-data:
     # The s3 server's data.
