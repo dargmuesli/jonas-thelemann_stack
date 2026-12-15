@@ -9,5 +9,5 @@ services:
         - traefik.http.routers.jonas-thelemann-secure.tls.certresolver=default
       update_config:
         order: start-first
-    image: ghcr.io/dargmuesli/jonas-thelemann:7.4.3@sha256:9be7f3a68e1f7fd0b51d5d86725d139a36aa3b40ca76b65f50cbaf898901bd70
+    image: ghcr.io/dargmuesli/jonas-thelemann:7.5.1@sha256:254e13e0658dfa1ba73bba051f3a1ea30c6cb1bcd6bcdd2b385a539bed6864df
     volumes: (( prune ))

@@ -9,7 +9,7 @@ services:
         - traefik.http.routers.thelounge-secure.rule=Host(`thelounge.${STACK_DOMAIN}`)
         - traefik.http.routers.thelounge-secure.tls.options=mintls13@file # dargstack:dev-only
         - traefik.http.services.thelounge.loadbalancer.server.port=9000
-    image: thelounge/thelounge:4.5.2@sha256:e53ab7d540195b64d02149ae3eb48e24d74f0d23513c69e6cd233686b72e6777
+    image: thelounge/thelounge:4.5.2@sha256:60d42e314a1d13e37af23f7356e9d1a1aa49aa08a2288161d43fc2dc950b20b2
     volumes:
       - thelounge-data:/var/opt/thelounge
 volumes:
