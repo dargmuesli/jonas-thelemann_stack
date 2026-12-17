@@ -1,4 +1,7 @@
 secrets:
+  trapparty-admin-token:
+    # The token that unlocks the party website's match game administration.
+    file: ~~/artifacts/secrets/trapparty-admin-token.secret
   trapparty-sqitch-target:
     # The party website's Sqitch target.
     file: ~~/artifacts/secrets/trapparty-sqitch-target.secret
@@ -34,6 +37,8 @@ services:
       - postgres-role-trapparty-postgraphile-password
       - source: shared-nuxt-app-secret
         target: /run/environment-variables/NUXT_APP_SECRET
+      - source: trapparty-admin-token
+        target: /run/environment-variables/NUXT_TRAPPARTY_ADMIN_TOKEN
     volumes:
       - pnpm-data:/srv/.pnpm-store/ # dargstack:dev-only
       - ~~~/trapparty/:/srv/app/ # dargstack:dev-only
@@ -44,6 +49,9 @@ volumes:
     {}
 x-dargstack:
   secrets:
+    trapparty-admin-token:
+      type: random_string
+      special_characters: false
     trapparty-sqitch-target:
       type: template
       template: db:pg://{{secret:postgres-user}}:{{secret:postgres-password}}@postgres/trapparty
