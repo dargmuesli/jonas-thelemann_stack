@@ -1,3 +1,9 @@
+## [18.2.0](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.1.2...18.2.0) (2026-12-17)
+
+### Features
+
+* **trapparty:** add admin token ([#236](https://github.com/dargmuesli/jonas-thelemann_stack/issues/236)) ([4a227e6](https://github.com/dargmuesli/jonas-thelemann_stack/commit/4a227e6fe21a1c4837560abf6a4c55ca7edf0097))
+
 ## [18.1.2](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.1.1...18.1.2) (2026-12-10)
 
 ### Bug Fixes
