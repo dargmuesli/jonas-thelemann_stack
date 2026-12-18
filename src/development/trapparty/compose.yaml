@@ -1,7 +1,10 @@
 secrets:
   trapparty-admin-token:
-    # The token that unlocks the party website's match game administration.
+    # The token that unlocks the party website's game administration.
     file: ~~/artifacts/secrets/trapparty-admin-token.secret
+  trapparty-database-url:
+    # The connection with which the party website's server keeps the game state.
+    file: ~~/artifacts/secrets/trapparty-database-url.secret
   trapparty-sqitch-target:
     # The party website's Sqitch target.
     file: ~~/artifacts/secrets/trapparty-sqitch-target.secret
@@ -34,35 +37,35 @@ services:
       NUXT_PUBLIC_GTAG_ID: ${GTAG_ID}
       NUXT_PUBLIC_I18N_BASE_URL: https://trapparty.${STACK_DOMAIN}
       NUXT_PUBLIC_SITE_URL: https://trapparty.${STACK_DOMAIN}
-      NUXT_TRAPPARTY_TWIN_POOL_MIN: ${TRAPPARTY_TWIN_POOL_MIN}
-      NUXT_TRAPPARTY_VIBETYPE_EVENT_ID: ${TRAPPARTY_VIBETYPE_EVENT_ID}
     image: jonas-thelemann/trapparty:development
     secrets:
       - trapparty-sqitch-target
       - postgres-role-trapparty-postgraphile-password
+      - postgres-role-trapparty-server-password
       - source: shared-nuxt-app-secret
         target: /run/environment-variables/NUXT_APP_SECRET
       - source: trapparty-admin-token
         target: /run/environment-variables/NUXT_TRAPPARTY_ADMIN_TOKEN
+      - source: trapparty-database-url
+        target: /run/environment-variables/NUXT_TRAPPARTY_DATABASE_URL
       - source: trapparty-vibetype-jwt
         target: /run/environment-variables/NUXT_TRAPPARTY_VIBETYPE_JWT
     volumes:
       - pnpm-data:/srv/.pnpm-store/ # dargstack:dev-only
       - ~~~/trapparty/:/srv/app/ # dargstack:dev-only
       - trapparty-data:/srv/app/node_modules # dargstack:dev-only
-      - trapparty-state:/srv/app/src/.data/
 volumes:
   trapparty-data:
     # The TrapParty website's data.
-    {}
-  trapparty-state:
-    # The TrapParty game state.
     {}
 x-dargstack:
   secrets:
     trapparty-admin-token:
       type: random_string
       special_characters: false
+    trapparty-database-url:
+      type: template
+      template: postgresql://trapparty_server:{{secret:postgres-role-trapparty-server-password}}@postgres:5432/trapparty
     trapparty-sqitch-target:
       type: template
       template: db:pg://{{secret:postgres-user}}:{{secret:postgres-password}}@postgres/trapparty

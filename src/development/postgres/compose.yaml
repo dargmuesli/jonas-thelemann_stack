@@ -11,6 +11,9 @@ secrets:
   postgres-role-trapparty-postgraphile-password:
     # The `trapparty_postgraphile` database role's password.
     file: ~~/artifacts/secrets/postgres-role-trapparty-postgraphile-password.secret
+  postgres-role-trapparty-server-password:
+    # The `trapparty_server` database role's password.
+    file: ~~/artifacts/secrets/postgres-role-trapparty-server-password.secret
   postgres-user:
     # The database default user's name.
     file: ~~/artifacts/secrets/postgres-user.secret
@@ -47,6 +50,9 @@ x-dargstack:
       special_characters: false
       type: random_string
     postgres-role-trapparty-postgraphile-password:
+      special_characters: false
+      type: random_string
+    postgres-role-trapparty-server-password:
       special_characters: false
       type: random_string
     postgres-user:
