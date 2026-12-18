@@ -31,7 +31,7 @@ services:
       POSTGRES_ADDITIONAL_DBS: creal creal-strapi hedgedoc nextcloud trapparty
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
       POSTGRES_USER_FILE: /run/secrets/postgres-user
-    image: postgres:19.0-alpine@sha256:5ff02674c0b20dbb699e58729e56619dec69c9f3f691f303b629c0326f552c89
+    image: postgres:19.0-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
     secrets:
       - postgres-password
       - postgres-user

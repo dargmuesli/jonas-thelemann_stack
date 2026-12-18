@@ -7,6 +7,6 @@ services:
         - traefik.http.routers.creal-strapi-secure.tls.certresolver=default
       update_config:
         order: stop-first
-    image: ghcr.io/dargmuesli/creal-strapi:5.0.18@sha256:b877441ba43e5d58fc4dccca621af0d8f243e210b3cd0b3e8c56b15e68e5c4e1
+    image: ghcr.io/dargmuesli/creal-strapi:5.0.19@sha256:656470d7e9ce3de6c5cdd83d2f97ded6e1a6d32f0f1ffb0593da6243a63121dd
     volumes:
       - creal-strapi-data:/srv/app/public/

@@ -7,4 +7,5 @@ services:
         - traefik.http.routers.trapparty-secure.tls.certresolver=default
       update_config:
         order: start-first
-    image: ghcr.io/dargmuesli/trapparty:7.2.2@sha256:a39ef95f3ccfbb8076b776e2416cbe6fe92203b52be708aceb60dbae6bbad60c
+    image: ghcr.io/dargmuesli/trapparty:8.0.0@sha256:2d46bb4bb23273a599fde48dc7ca3e6ed9d2cb37fcb587daebd5d9d61ef32ba8
+    volumes: (( prune ))
