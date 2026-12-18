@@ -28,4 +28,4 @@ services:
       - source: adminer-css-78c18ee9
         target: /var/www/html/adminer.css
         mode: 0o444
-    image: adminer:6.3.2-standalone@sha256:e015fdd6b4fbe785851f034c5fa1455faa44cfea66904580cc101a9a24b918e1
+    image: adminer:6.3.2-standalone@sha256:0880577b7461faa752da5b2387c208ff9fa4ce07e797c489d3ad87810ba0f2bd
