@@ -1,10 +1,16 @@
 secrets:
   trapparty-admin-token:
-    # The token that unlocks the party website's match game administration.
+    # The token that unlocks the party website's game administration.
     file: ~~/artifacts/secrets/trapparty-admin-token.secret
+  trapparty-database-url:
+    # The connection with which the party website's server keeps the game state.
+    file: ~~/artifacts/secrets/trapparty-database-url.secret
   trapparty-sqitch-target:
     # The party website's Sqitch target.
     file: ~~/artifacts/secrets/trapparty-sqitch-target.secret
+  trapparty-vibetype-jwt:
+    # The vibetype session token that the party website reads the guests with.
+    file: ~~/artifacts/secrets/trapparty-vibetype-jwt.secret
 services:
   trapparty:
     # You can access TrapParty's website at [trapparty.localhost](https://trapparty.localhost/).
@@ -35,10 +41,15 @@ services:
     secrets:
       - trapparty-sqitch-target
       - postgres-role-trapparty-postgraphile-password
+      - postgres-role-trapparty-server-password
       - source: shared-nuxt-app-secret
         target: /run/environment-variables/NUXT_APP_SECRET
       - source: trapparty-admin-token
         target: /run/environment-variables/NUXT_TRAPPARTY_ADMIN_TOKEN
+      - source: trapparty-database-url
+        target: /run/environment-variables/NUXT_TRAPPARTY_DATABASE_URL
+      - source: trapparty-vibetype-jwt
+        target: /run/environment-variables/NUXT_TRAPPARTY_VIBETYPE_JWT
     volumes:
       - pnpm-data:/srv/.pnpm-store/ # dargstack:dev-only
       - ~~~/trapparty/:/srv/app/ # dargstack:dev-only
@@ -52,6 +63,12 @@ x-dargstack:
     trapparty-admin-token:
       type: random_string
       special_characters: false
+    trapparty-database-url:
+      type: template
+      template: postgresql://trapparty_server:{{secret:postgres-role-trapparty-server-password}}@postgres:5432/trapparty
     trapparty-sqitch-target:
       type: template
       template: db:pg://{{secret:postgres-user}}:{{secret:postgres-password}}@postgres/trapparty
+    trapparty-vibetype-jwt:
+      type: third_party
+      hint: A vibetype session token of the event's organizer, read from the browser's JWT cookie or storage after signing in
