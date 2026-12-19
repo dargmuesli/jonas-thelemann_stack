@@ -1,3 +1,9 @@
+## [18.3.5](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.4...18.3.5) (2026-12-19)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/dargmuesli/trapparty docker tag to v8.4.0 ([ed3cf2b](https://github.com/dargmuesli/jonas-thelemann_stack/commit/ed3cf2b49b956a927a0321396f64396298bba16d))
+
 ## [18.3.4](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.3...18.3.4) (2026-12-19)
 
 ### Bug Fixes
