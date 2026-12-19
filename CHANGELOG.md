@@ -1,3 +1,9 @@
+## [18.3.0](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.2.1...18.3.0) (2026-12-19)
+
+### Features
+
+* **trapparty:** configure trap twin ([#237](https://github.com/dargmuesli/jonas-thelemann_stack/issues/237)) ([9b944d5](https://github.com/dargmuesli/jonas-thelemann_stack/commit/9b944d578515d979cacf011b1f6d090f5c268604))
+
 ## [18.2.1](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.2.0...18.2.1) (2026-12-18)
 
 ### Bug Fixes
