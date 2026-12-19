@@ -1,3 +1,9 @@
+## [18.3.2](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.1...18.3.2) (2026-12-19)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([678d966](https://github.com/dargmuesli/jonas-thelemann_stack/commit/678d9664ad2dfdf03b51b36cfb5f063116283025))
+
 ## [18.3.1](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.0...18.3.1) (2026-12-19)
 
 ### Bug Fixes
