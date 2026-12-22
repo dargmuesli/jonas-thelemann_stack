@@ -1,3 +1,3 @@
 # <DEPENDENCIES>
-FROM ghcr.io/dargstack/dargstack:4.26.12@sha256:267d90dfb49cf4a30f42ba6000c98b184e1caa2b8c732d20a7d860153cd49260
+FROM ghcr.io/dargstack/dargstack:4.26.13@sha256:d2f987a587dbfa0d6293385caf0741241f16112cc790fc609ae2dea5fe815db9
 # </DEPENDENCIES>
