@@ -7,5 +7,5 @@ services:
         - traefik.http.routers.creal-secure.tls.certresolver=default
       update_config:
         order: start-first
-    image: ghcr.io/dargmuesli/creal:7.3.3@sha256:560380e0d91f0688c5444b66089ba86d78a78e07252314b75dce7016ddf62e88
+    image: ghcr.io/dargmuesli/creal:7.3.4@sha256:dafd2320badfe5e6ccf5dfc43669ea83b8c793ebbac50829dd39e61aa06fddef
     volumes: (( prune ))
