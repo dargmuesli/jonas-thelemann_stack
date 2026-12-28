@@ -66,4 +66,4 @@ x-dargstack:
       type: third_party
     creal-sqitch-target:
       type: template
-      template: db:pg://{{secret:postgres-user}}:{{secret:postgres-password}}@postgres/creal
+      template: db:pg://creal:{{secret:postgres-role-creal-password}}@postgres/creal

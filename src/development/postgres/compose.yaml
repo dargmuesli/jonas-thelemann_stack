@@ -1,13 +1,28 @@
 configs:
-  postgres-additional-databases-a1f37126:
+  postgres-additional-databases-d67960c7:
     file: ./configurations/docker-entrypoint-initdb.d/additional-databases.sh
 secrets:
   postgres-password:
     # The database default user's password.
     file: ~~/artifacts/secrets/postgres-password.secret
+  postgres-role-creal-password:
+    # The `creal` database owner's password.
+    file: ~~/artifacts/secrets/postgres-role-creal-password.secret
   postgres-role-creal-postgraphile-password:
     # The `creal_postgraphile` database role's password.
     file: ~~/artifacts/secrets/postgres-role-creal-postgraphile-password.secret
+  postgres-role-creal-strapi-password:
+    # The `creal-strapi` database owner's password.
+    file: ~~/artifacts/secrets/postgres-role-creal-strapi-password.secret
+  postgres-role-hedgedoc-password:
+    # The `hedgedoc` database owner's password.
+    file: ~~/artifacts/secrets/postgres-role-hedgedoc-password.secret
+  postgres-role-nextcloud-password:
+    # The `nextcloud` database owner's password.
+    file: ~~/artifacts/secrets/postgres-role-nextcloud-password.secret
+  postgres-role-trapparty-password:
+    # The `trapparty` database owner's password.
+    file: ~~/artifacts/secrets/postgres-role-trapparty-password.secret
   postgres-role-trapparty-postgraphile-password:
     # The `trapparty_postgraphile` database role's password.
     file: ~~/artifacts/secrets/postgres-role-trapparty-postgraphile-password.secret
@@ -21,7 +36,7 @@ services:
   postgres:
     # You can access the database via `adminer`.
     configs:
-      - source: postgres-additional-databases-a1f37126
+      - source: postgres-additional-databases-d67960c7
         target: /docker-entrypoint-initdb.d/additional-databases.sh
         mode: 0o555
     deploy:
@@ -34,6 +49,11 @@ services:
     image: postgres:19.0-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
     secrets:
       - postgres-password
+      - postgres-role-creal-password
+      - postgres-role-creal-strapi-password
+      - postgres-role-hedgedoc-password
+      - postgres-role-nextcloud-password
+      - postgres-role-trapparty-password
       - postgres-user
     volumes:
       - postgres-data:/var/lib/postgresql/
@@ -46,7 +66,22 @@ x-dargstack:
     postgres-password:
       special_characters: false
       type: random_string
+    postgres-role-creal-password:
+      special_characters: false
+      type: random_string
     postgres-role-creal-postgraphile-password:
+      special_characters: false
+      type: random_string
+    postgres-role-creal-strapi-password:
+      special_characters: false
+      type: random_string
+    postgres-role-hedgedoc-password:
+      special_characters: false
+      type: random_string
+    postgres-role-nextcloud-password:
+      special_characters: false
+      type: random_string
+    postgres-role-trapparty-password:
       special_characters: false
       type: random_string
     postgres-role-trapparty-postgraphile-password:

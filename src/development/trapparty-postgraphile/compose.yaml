@@ -38,4 +38,4 @@ x-dargstack:
       template: postgresql://trapparty_postgraphile:{{secret:postgres-role-trapparty-postgraphile-password}}@postgres:5432/trapparty
     trapparty-postgraphile-owner-connection:
       type: template
-      template: postgresql://{{secret:postgres-user}}:{{secret:postgres-password}}@postgres:5432/trapparty
+      template: postgresql://trapparty:{{secret:postgres-role-trapparty-password}}@postgres:5432/trapparty

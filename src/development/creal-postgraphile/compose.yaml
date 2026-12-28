@@ -38,4 +38,4 @@ x-dargstack:
       template: postgresql://creal_postgraphile:{{secret:postgres-role-creal-postgraphile-password}}@postgres:5432/creal
     creal-postgraphile-owner-connection:
       type: template
-      template: postgresql://{{secret:postgres-user}}:{{secret:postgres-password}}@postgres:5432/creal
+      template: postgresql://creal:{{secret:postgres-role-creal-password}}@postgres:5432/creal
