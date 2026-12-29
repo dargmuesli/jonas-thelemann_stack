@@ -16,5 +16,5 @@ services:
       NUXT_PUBLIC_SENTRY_HOST: o4507259039973376.ingest.de.sentry.io
       NUXT_PUBLIC_SENTRY_PROJECT_ID: "4507260561653840"
       NUXT_PUBLIC_SENTRY_PROJECT_PUBLIC_KEY: 1e53178c1dba9b39147de4a21853a3e3 # sent to every browser, not a secret
-    image: ghcr.io/dargmuesli/jonas-thelemann:7.5.5@sha256:9ac9acdc511d3d81460534536e9c22d57617dd1f8d7a3396064adc9726ba2496
+    image: ghcr.io/dargmuesli/jonas-thelemann:7.5.7@sha256:2af3bc315d76a8701bf6d42bcaddc21c71a305292bae40052d2cefdedb024544
     volumes: (( prune ))
