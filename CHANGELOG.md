@@ -1,3 +1,9 @@
+## [18.3.12](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.11...18.3.12) (2026-12-29)
+
+### Bug Fixes
+
+* **sentry:** report errors of the websites ([#244](https://github.com/dargmuesli/jonas-thelemann_stack/issues/244)) ([9e744f0](https://github.com/dargmuesli/jonas-thelemann_stack/commit/9e744f02f55da206e03539ad74eda2c0c1b123e7))
+
 ## [18.3.11](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.10...18.3.11) (2026-12-29)
 
 ### Bug Fixes
