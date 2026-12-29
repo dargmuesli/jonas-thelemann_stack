@@ -1,3 +1,9 @@
+## [18.3.13](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.12...18.3.13) (2026-12-29)
+
+### Bug Fixes
+
+* **traefik:** allow tracing headers across origins ([#248](https://github.com/dargmuesli/jonas-thelemann_stack/issues/248)) ([5788820](https://github.com/dargmuesli/jonas-thelemann_stack/commit/57888204dda9e170bd09927a03b66f37d7cd48d3))
+
 ## [18.3.12](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.11...18.3.12) (2026-12-29)
 
 ### Bug Fixes
