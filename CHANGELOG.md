@@ -1,3 +1,9 @@
+## [18.3.14](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.13...18.3.14) (2026-12-29)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/dargmuesli/jonas-thelemann docker tag to v7.5.7 ([#249](https://github.com/dargmuesli/jonas-thelemann_stack/issues/249)) ([0669fe1](https://github.com/dargmuesli/jonas-thelemann_stack/commit/0669fe141746b5141f962775899db818c70d59cc))
+
 ## [18.3.13](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.12...18.3.13) (2026-12-29)
 
 ### Bug Fixes
