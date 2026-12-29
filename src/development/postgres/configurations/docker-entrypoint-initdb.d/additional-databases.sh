@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Gives every additional database an owner of the same name, so that no service needs the superuser.
+# Gives every additional database its own owner, so that no service needs the superuser.
 # The image runs this for an empty cluster only; on an existing one it can be run by hand any number of times.
 
 set -eu
@@ -17,37 +17,39 @@ create_database() {
     esac
 
     psql -v ON_ERROR_STOP=1 -v attributes="$attributes" -v database="$1" --username "$superuser" --dbname postgres --quiet <<-'EOSQL'
+        \set owner `cat /run/secrets/postgres-role-:database-user`
         \set password `cat /run/secrets/postgres-role-:database-password`
-        SELECT format('CREATE ROLE %I', :'database') WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = :'database') \gexec
-        ALTER ROLE :"database" LOGIN :attributes PASSWORD :'password';
+        SELECT format('CREATE ROLE %I', :'owner') WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = :'owner') \gexec
+        ALTER ROLE :"owner" LOGIN :attributes PASSWORD :'password';
         SELECT format('CREATE DATABASE %I', :'database') WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = :'database') \gexec
-        ALTER DATABASE :"database" OWNER TO :"database";
+        ALTER DATABASE :"database" OWNER TO :"owner";
 EOSQL
 
     psql -v ON_ERROR_STOP=1 -v database="$1" --username "$superuser" --dbname "$1" --quiet --single-transaction <<-'EOSQL'
+        \set owner `cat /run/secrets/postgres-role-:database-user`
         -- `REASSIGN OWNED` refuses to work on the superuser that initialized the cluster, so what it owns is handed over one by one.
-        SELECT format('ALTER SCHEMA %I OWNER TO %I', nspname, :'database')
+        SELECT format('ALTER SCHEMA %I OWNER TO %I', nspname, :'owner')
         FROM pg_namespace
         WHERE nspowner = current_user::regrole AND nspname !~ '^pg_' AND nspname NOT IN ('information_schema', 'postgraphile_watch') \gexec
 
-        SELECT format('ALTER %s %s OWNER TO %I', CASE c.relkind WHEN 'v' THEN 'VIEW' WHEN 'm' THEN 'MATERIALIZED VIEW' WHEN 'S' THEN 'SEQUENCE' WHEN 'c' THEN 'TYPE' ELSE 'TABLE' END, c.oid::regclass, :'database')
+        SELECT format('ALTER %s %s OWNER TO %I', CASE c.relkind WHEN 'v' THEN 'VIEW' WHEN 'm' THEN 'MATERIALIZED VIEW' WHEN 'S' THEN 'SEQUENCE' WHEN 'c' THEN 'TYPE' ELSE 'TABLE' END, c.oid::regclass, :'owner')
         FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
         WHERE c.relowner = current_user::regrole AND c.relkind IN ('r', 'p', 'v', 'm', 'S', 'c') AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema'
             -- A sequence that belongs to a column follows its table, and an extension's objects follow the extension.
             AND NOT EXISTS (SELECT FROM pg_depend WHERE classid = 'pg_class'::regclass AND objid = c.oid AND (deptype = 'e' OR c.relkind = 'S' AND deptype IN ('a', 'i'))) \gexec
 
-        SELECT format('ALTER ROUTINE %s OWNER TO %I', p.oid::regprocedure, :'database')
+        SELECT format('ALTER ROUTINE %s OWNER TO %I', p.oid::regprocedure, :'owner')
         FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
         WHERE p.proowner = current_user::regrole AND n.nspname !~ '^pg_' AND n.nspname NOT IN ('information_schema', 'postgraphile_watch')
             AND NOT EXISTS (SELECT FROM pg_depend WHERE classid = 'pg_proc'::regclass AND objid = p.oid AND deptype = 'e') \gexec
 
-        SELECT format('ALTER TYPE %s OWNER TO %I', t.oid::regtype, :'database')
+        SELECT format('ALTER TYPE %s OWNER TO %I', t.oid::regtype, :'owner')
         FROM pg_type t JOIN pg_namespace n ON n.oid = t.typnamespace
         WHERE t.typowner = current_user::regrole AND t.typtype IN ('d', 'e', 'r') AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema'
             AND NOT EXISTS (SELECT FROM pg_depend WHERE classid = 'pg_type'::regclass AND objid = t.oid AND deptype = 'e') \gexec
 
         -- Default privileges belong to the role that set them, so without this new functions would be executable by everyone again.
-        SELECT format('ALTER DEFAULT PRIVILEGES FOR ROLE %I REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC', :'database')
+        SELECT format('ALTER DEFAULT PRIVILEGES FOR ROLE %I REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC', :'owner')
         FROM pg_default_acl
         WHERE defaclrole = current_user::regrole AND defaclnamespace = 0 AND defaclobjtype = 'f' \gexec
 EOSQL
@@ -55,10 +57,11 @@ EOSQL
     [ "$attributes" = "CREATEROLE" ] || return 0
 
     psql -v ON_ERROR_STOP=1 -v database="$1" --username "$superuser" --dbname "$1" --quiet --single-transaction <<-'EOSQL'
+        \set owner `cat /run/secrets/postgres-role-:database-user`
         -- The migrations check and revert the roles they create, for which their creator has to be a member of them.
-        ALTER ROLE :"database" SET createrole_self_grant = 'set, inherit';
+        ALTER ROLE :"owner" SET createrole_self_grant = 'set, inherit';
         -- The same goes for roles that earlier migrations created as superuser.
-        SELECT format('GRANT %I TO %I WITH ADMIN TRUE, INHERIT TRUE, SET TRUE', rolname, :'database')
+        SELECT format('GRANT %I TO %I WITH ADMIN TRUE, INHERIT TRUE, SET TRUE', rolname, :'owner')
         FROM pg_roles
         WHERE starts_with(rolname, :'database' || '_') \gexec
 

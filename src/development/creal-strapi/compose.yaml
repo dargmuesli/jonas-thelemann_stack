@@ -32,7 +32,6 @@ services:
       DATABASE_HOST: postgres
       DATABASE_NAME: creal-strapi
       DATABASE_PORT: 5432
-      DATABASE_USERNAME: creal-strapi
     image: jonas-thelemann/creal-strapi:development
     secrets:
       - source: creal-strapi-admin-jwt-secret
@@ -47,6 +46,8 @@ services:
         target: /run/environment-variables/TRANSFER_TOKEN_SALT
       - source: postgres-role-creal-strapi-password
         target: /run/environment-variables/DATABASE_PASSWORD
+      - source: postgres-role-creal-strapi-user
+        target: /run/environment-variables/DATABASE_USERNAME
     volumes:
       - pnpm-data:/srv/.pnpm-store/ # dargstack:dev-only
       - ~~~/creal-strapi/:/srv/app/ # dargstack:dev-only
