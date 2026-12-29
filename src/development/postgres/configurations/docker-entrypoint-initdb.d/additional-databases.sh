@@ -17,7 +17,7 @@ create_database() {
     esac
 
     psql -v ON_ERROR_STOP=1 -v attributes="$attributes" -v database="$1" --username "$superuser" --dbname postgres --quiet <<-'EOSQL'
-        \set owner `cat /run/secrets/postgres-role-:database-user`
+        \set owner `cat /run/secrets/postgres-role-:database-username`
         \set password `cat /run/secrets/postgres-role-:database-password`
         SELECT format('CREATE ROLE %I', :'owner') WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = :'owner') \gexec
         ALTER ROLE :"owner" LOGIN :attributes PASSWORD :'password';
@@ -26,7 +26,7 @@ create_database() {
 EOSQL
 
     psql -v ON_ERROR_STOP=1 -v database="$1" --username "$superuser" --dbname "$1" --quiet --single-transaction <<-'EOSQL'
-        \set owner `cat /run/secrets/postgres-role-:database-user`
+        \set owner `cat /run/secrets/postgres-role-:database-username`
         -- `REASSIGN OWNED` refuses to work on the superuser that initialized the cluster, so what it owns is handed over one by one.
         SELECT format('ALTER SCHEMA %I OWNER TO %I', nspname, :'owner')
         FROM pg_namespace
@@ -57,7 +57,7 @@ EOSQL
     [ "$attributes" = "CREATEROLE" ] || return 0
 
     psql -v ON_ERROR_STOP=1 -v database="$1" --username "$superuser" --dbname "$1" --quiet --single-transaction <<-'EOSQL'
-        \set owner `cat /run/secrets/postgres-role-:database-user`
+        \set owner `cat /run/secrets/postgres-role-:database-username`
         -- The migrations check and revert the roles they create, for which their creator has to be a member of them.
         ALTER ROLE :"owner" SET createrole_self_grant = 'set, inherit';
         -- The same goes for roles that earlier migrations created as superuser.

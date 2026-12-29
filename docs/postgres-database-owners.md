@@ -25,7 +25,7 @@ All commands run in the stack directory on the node that runs `postgres`, in one
    create_secret() { printf %s "$2" | sudo docker secret create "$1" -; }
    for database in creal creal-strapi hedgedoc nextcloud trapparty; do
      user=$(openssl rand -hex 8) password=$(openssl rand -hex 24)
-     create_secret "postgres-role-$database-user" "$user"
+     create_secret "postgres-role-$database-username" "$user"
      create_secret "postgres-role-$database-password" "$password"
      case $database in
        creal) creal=$user:$password ;;

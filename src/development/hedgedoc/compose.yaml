@@ -33,6 +33,6 @@ x-dargstack:
   secrets:
     hedgedoc-db-url:
       type: template
-      template: postgres://{{secret:postgres-role-hedgedoc-user}}:{{secret:postgres-role-hedgedoc-password}}@postgres:5432/hedgedoc
+      template: postgres://{{secret:postgres-role-hedgedoc-username}}:{{secret:postgres-role-hedgedoc-password}}@postgres:5432/hedgedoc
     hedgedoc-session-secret:
       type: random_string

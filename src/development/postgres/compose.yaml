@@ -1,5 +1,5 @@
 configs:
-  postgres-additional-databases-b60f48da:
+  postgres-additional-databases-f104d6df:
     file: ./configurations/docker-entrypoint-initdb.d/additional-databases.sh
 secrets:
   postgres-password:
@@ -14,24 +14,24 @@ secrets:
   postgres-role-creal-strapi-password:
     # The `creal-strapi` database owner's password.
     file: ~~/artifacts/secrets/postgres-role-creal-strapi-password.secret
-  postgres-role-creal-strapi-user:
+  postgres-role-creal-strapi-username:
     # The `creal-strapi` database owner's name.
-    file: ~~/artifacts/secrets/postgres-role-creal-strapi-user.secret
-  postgres-role-creal-user:
+    file: ~~/artifacts/secrets/postgres-role-creal-strapi-username.secret
+  postgres-role-creal-username:
     # The `creal` database owner's name.
-    file: ~~/artifacts/secrets/postgres-role-creal-user.secret
+    file: ~~/artifacts/secrets/postgres-role-creal-username.secret
   postgres-role-hedgedoc-password:
     # The `hedgedoc` database owner's password.
     file: ~~/artifacts/secrets/postgres-role-hedgedoc-password.secret
-  postgres-role-hedgedoc-user:
+  postgres-role-hedgedoc-username:
     # The `hedgedoc` database owner's name.
-    file: ~~/artifacts/secrets/postgres-role-hedgedoc-user.secret
+    file: ~~/artifacts/secrets/postgres-role-hedgedoc-username.secret
   postgres-role-nextcloud-password:
     # The `nextcloud` database owner's password.
     file: ~~/artifacts/secrets/postgres-role-nextcloud-password.secret
-  postgres-role-nextcloud-user:
+  postgres-role-nextcloud-username:
     # The `nextcloud` database owner's name.
-    file: ~~/artifacts/secrets/postgres-role-nextcloud-user.secret
+    file: ~~/artifacts/secrets/postgres-role-nextcloud-username.secret
   postgres-role-trapparty-password:
     # The `trapparty` database owner's password.
     file: ~~/artifacts/secrets/postgres-role-trapparty-password.secret
@@ -41,9 +41,9 @@ secrets:
   postgres-role-trapparty-server-password:
     # The `trapparty_server` database role's password.
     file: ~~/artifacts/secrets/postgres-role-trapparty-server-password.secret
-  postgres-role-trapparty-user:
+  postgres-role-trapparty-username:
     # The `trapparty` database owner's name.
-    file: ~~/artifacts/secrets/postgres-role-trapparty-user.secret
+    file: ~~/artifacts/secrets/postgres-role-trapparty-username.secret
   postgres-user:
     # The database default user's name.
     file: ~~/artifacts/secrets/postgres-user.secret
@@ -51,7 +51,7 @@ services:
   postgres:
     # You can access the database via `adminer`.
     configs:
-      - source: postgres-additional-databases-b60f48da
+      - source: postgres-additional-databases-f104d6df
         target: /docker-entrypoint-initdb.d/additional-databases.sh
         mode: 0o555
     deploy:
@@ -65,15 +65,15 @@ services:
     secrets:
       - postgres-password
       - postgres-role-creal-password
-      - postgres-role-creal-user
+      - postgres-role-creal-username
       - postgres-role-creal-strapi-password
-      - postgres-role-creal-strapi-user
+      - postgres-role-creal-strapi-username
       - postgres-role-hedgedoc-password
-      - postgres-role-hedgedoc-user
+      - postgres-role-hedgedoc-username
       - postgres-role-nextcloud-password
-      - postgres-role-nextcloud-user
+      - postgres-role-nextcloud-username
       - postgres-role-trapparty-password
-      - postgres-role-trapparty-user
+      - postgres-role-trapparty-username
       - postgres-user
     volumes:
       - postgres-data:/var/lib/postgresql/
@@ -95,25 +95,25 @@ x-dargstack:
     postgres-role-creal-strapi-password:
       special_characters: false
       type: random_string
-    postgres-role-creal-strapi-user:
+    postgres-role-creal-strapi-username:
       length: 16
       special_characters: false
       type: random_string
-    postgres-role-creal-user:
+    postgres-role-creal-username:
       length: 16
       special_characters: false
       type: random_string
     postgres-role-hedgedoc-password:
       special_characters: false
       type: random_string
-    postgres-role-hedgedoc-user:
+    postgres-role-hedgedoc-username:
       length: 16
       special_characters: false
       type: random_string
     postgres-role-nextcloud-password:
       special_characters: false
       type: random_string
-    postgres-role-nextcloud-user:
+    postgres-role-nextcloud-username:
       length: 16
       special_characters: false
       type: random_string
@@ -126,7 +126,7 @@ x-dargstack:
     postgres-role-trapparty-server-password:
       special_characters: false
       type: random_string
-    postgres-role-trapparty-user:
+    postgres-role-trapparty-username:
       length: 16
       special_characters: false
       type: random_string
