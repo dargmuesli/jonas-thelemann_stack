@@ -44,9 +44,9 @@ services:
         target: /run/environment-variables/JWT_SECRET
       - source: creal-strapi-transfer-token-salt
         target: /run/environment-variables/TRANSFER_TOKEN_SALT
-      - source: postgres-password
+      - source: postgres-role-creal-strapi-password
         target: /run/environment-variables/DATABASE_PASSWORD
-      - source: postgres-user
+      - source: postgres-role-creal-strapi-username
         target: /run/environment-variables/DATABASE_USERNAME
     volumes:
       - pnpm-data:/srv/.pnpm-store/ # dargstack:dev-only

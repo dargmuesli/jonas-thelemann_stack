@@ -6,8 +6,8 @@ x-nextcloud-environment: &nextcloud-environment
   NEXTCLOUD_TRUSTED_DOMAINS: nextcloud.${STACK_DOMAIN} nextcloud-nginx
   POSTGRES_DB: nextcloud
   POSTGRES_HOST: postgres
-  POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
-  POSTGRES_USER_FILE: /run/secrets/postgres-user
+  POSTGRES_PASSWORD_FILE: /run/secrets/postgres-role-nextcloud-password
+  POSTGRES_USER_FILE: /run/secrets/postgres-role-nextcloud-username
   REDIS_HOST: redis
 configs:
   nextcloud-nginx-94e1eacc:
@@ -30,8 +30,8 @@ services:
     secrets:
       - nextcloud-admin-password
       - nextcloud-admin-user
-      - postgres-password
-      - postgres-user
+      - postgres-role-nextcloud-password
+      - postgres-role-nextcloud-username
     volumes:
       - nextcloud-data:/var/www/html/
   nextcloud-cron:
@@ -45,8 +45,8 @@ services:
     secrets:
       - nextcloud-admin-password
       - nextcloud-admin-user
-      - postgres-password
-      - postgres-user
+      - postgres-role-nextcloud-password
+      - postgres-role-nextcloud-username
     volumes:
       - nextcloud-data:/var/www/html/
   nextcloud-nginx:

@@ -68,7 +68,7 @@ x-dargstack:
       template: postgresql://trapparty_server:{{secret:postgres-role-trapparty-server-password}}@postgres:5432/trapparty
     trapparty-sqitch-target:
       type: template
-      template: db:pg://{{secret:postgres-user}}:{{secret:postgres-password}}@postgres/trapparty
+      template: db:pg://{{secret:postgres-role-trapparty-username}}:{{secret:postgres-role-trapparty-password}}@postgres/trapparty
     trapparty-vibetype-jwt:
       type: third_party
       hint: A vibetype session token of the event's organizer, read from the browser's JWT cookie or storage after signing in
