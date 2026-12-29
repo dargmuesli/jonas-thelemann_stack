@@ -7,5 +7,12 @@ services:
         - traefik.http.routers.creal-secure.tls.certresolver=default
       update_config:
         order: start-first
-    image: ghcr.io/dargmuesli/creal:7.4.4@sha256:3b34e9f2eb49bbea87e7075a707ea4445e5f873ff06be67707785f928cf84634
+    environment:
+      NUXT_PUBLIC_SENTRY_ENVIRONMENT: production
+      # Replays record visitors' sessions, which the privacy policy does not cover.
+      NUXT_PUBLIC_SENTRY_FEATURES_REPLAY: "false"
+      NUXT_PUBLIC_SENTRY_HOST: o4507259039973376.ingest.de.sentry.io
+      NUXT_PUBLIC_SENTRY_PROJECT_ID: "4507260561653840"
+      NUXT_PUBLIC_SENTRY_PROJECT_PUBLIC_KEY: 1e53178c1dba9b39147de4a21853a3e3 # sent to every browser, not a secret
+    image: ghcr.io/dargmuesli/creal:7.4.6@sha256:8ebe3cdb968d385adaeecb5781542e7e170d0a7bdbe1b21944f8e18f3180c120
     volumes: (( prune ))

@@ -7,5 +7,12 @@ services:
         - traefik.http.routers.trapparty-secure.tls.certresolver=default
       update_config:
         order: start-first
-    image: ghcr.io/dargmuesli/trapparty:8.4.0@sha256:dfd6339367a2f1f65a62905f14ba3227081340ff3eee0400349dfaecfe79d2d8
+    environment:
+      NUXT_PUBLIC_SENTRY_ENVIRONMENT: production
+      # Replays record visitors' sessions, which the privacy policy does not cover.
+      NUXT_PUBLIC_SENTRY_FEATURES_REPLAY: "false"
+      NUXT_PUBLIC_SENTRY_HOST: o4507259039973376.ingest.de.sentry.io
+      NUXT_PUBLIC_SENTRY_PROJECT_ID: "4507260561653840"
+      NUXT_PUBLIC_SENTRY_PROJECT_PUBLIC_KEY: 1e53178c1dba9b39147de4a21853a3e3 # sent to every browser, not a secret
+    image: ghcr.io/dargmuesli/trapparty:8.4.3@sha256:119d35634a8d91224d721053b094f781d428abd10c095aa91ead9474f8067c4b
     volumes: (( prune ))
