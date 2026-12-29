@@ -15,7 +15,7 @@ services:
       labels:
         - dargstack.profiles=default,creal,trapparty,nextcloud,portainer,backup
         - traefik.enable=true
-        - traefik.http.middlewares.header_cors.headers.accessControlAllowHeaders=authorization,content-type
+        - traefik.http.middlewares.header_cors.headers.accessControlAllowHeaders=authorization,baggage,content-type,sentry-trace
         - traefik.http.middlewares.header_cors.headers.accessControlAllowOriginList=*
         - traefik.http.middlewares.redirectscheme.redirectscheme.scheme=https
         - traefik.http.routers.traefik.middlewares=redirectscheme

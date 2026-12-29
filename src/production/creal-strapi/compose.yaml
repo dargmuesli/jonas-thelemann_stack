@@ -3,7 +3,7 @@ services:
     deploy:
       labels:
         - (( append ))
-        - traefik.http.routers.creal-strapi-secure.middlewares=cloudflarewarp
+        - traefik.http.routers.creal-strapi-secure.middlewares=cloudflarewarp,header_cors
         - traefik.http.routers.creal-strapi-secure.tls.certresolver=default
       update_config:
         order: stop-first
