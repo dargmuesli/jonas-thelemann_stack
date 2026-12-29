@@ -25,6 +25,7 @@ services:
         - traefik.enable=true
         - traefik.http.routers.creal-strapi.middlewares=redirectscheme
         - traefik.http.routers.creal-strapi.rule=Host(`creal-strapi.${STACK_DOMAIN}`)
+        - traefik.http.routers.creal-strapi-secure.middlewares=header_cors # dargstack:dev-only
         - traefik.http.routers.creal-strapi-secure.rule=Host(`creal-strapi.${STACK_DOMAIN}`)
         - traefik.http.routers.creal-strapi-secure.tls.options=mintls13@file # dargstack:dev-only
         - traefik.http.services.creal-strapi.loadbalancer.server.port=1337
