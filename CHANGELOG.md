@@ -1,3 +1,15 @@
+## [18.3.11](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.10...18.3.11) (2026-12-29)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/dargmuesli/creal docker tag to v7.4.4 ([#247](https://github.com/dargmuesli/jonas-thelemann_stack/issues/247)) ([81729e8](https://github.com/dargmuesli/jonas-thelemann_stack/commit/81729e82913841f4f3d13a6fcadd881308e1300c))
+
+## [18.3.10](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.9...18.3.10) (2026-12-28)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/dargmuesli/creal-strapi docker tag to v5.0.21 ([#245](https://github.com/dargmuesli/jonas-thelemann_stack/issues/245)) ([c3c820a](https://github.com/dargmuesli/jonas-thelemann_stack/commit/c3c820ac583cac72ecdb3a2b438ac295f9bce2ae))
+
 ## [18.3.9](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.8...18.3.9) (2026-12-28)
 
 ### Bug Fixes
