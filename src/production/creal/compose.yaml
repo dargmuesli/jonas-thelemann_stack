@@ -4,7 +4,7 @@ services:
       labels:
         - (( append ))
         - traefik.http.middlewares.creal-redirect-regex.redirectregex.permanent=true
-        - traefik.http.middlewares.creal-redirect-regex.redirectregex.regex=^https?://creal\.jonas-thelemann\.de(/.*)?$
+        - traefik.http.middlewares.creal-redirect-regex.redirectregex.regex=^https?://creal\.jonas-thelemann\.de(/.*)?$$
         - traefik.http.middlewares.creal-redirect-regex.redirectregex.replacement=https://creal.club$$2
         - traefik.http.routers.creal.rule=Host(`creal.club`)
         - traefik.http.routers.creal-redirect.entryPoints=web
