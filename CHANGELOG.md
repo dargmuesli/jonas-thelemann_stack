@@ -1,3 +1,9 @@
+## [18.4.5](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.4.4...18.4.5) (2027-01-02)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/dargmuesli/creal docker tag to v8.0.0 ([#254](https://github.com/dargmuesli/jonas-thelemann_stack/issues/254)) ([1558697](https://github.com/dargmuesli/jonas-thelemann_stack/commit/1558697042cfce8e338ebec7f856d6808f29b5e1))
+
 ## [18.4.4](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.4.3...18.4.4) (2027-01-02)
 
 ### Bug Fixes
