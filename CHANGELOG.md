@@ -1,3 +1,9 @@
+## [18.4.0](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.14...18.4.0) (2027-01-02)
+
+### Features
+
+* **creal:** use creal.club as domain ([#250](https://github.com/dargmuesli/jonas-thelemann_stack/issues/250)) ([ae4ab7b](https://github.com/dargmuesli/jonas-thelemann_stack/commit/ae4ab7bbed5652660f9c271dc36999c04da11ab4))
+
 ## [18.3.14](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.13...18.3.14) (2026-12-29)
 
 ### Bug Fixes
