@@ -29,5 +29,5 @@ services:
       NUXT_PUBLIC_SENTRY_PROJECT_ID: "4507260561653840"
       NUXT_PUBLIC_SENTRY_PROJECT_PUBLIC_KEY: 1e53178c1dba9b39147de4a21853a3e3 # sent to every browser, not a secret
       NUXT_PUBLIC_VIO_STAGING_HOST: jonas-thelemann.de # the services stay there, creal.club has no subdomains
-    image: ghcr.io/dargmuesli/creal:7.4.6@sha256:8ebe3cdb968d385adaeecb5781542e7e170d0a7bdbe1b21944f8e18f3180c120
+    image: ghcr.io/dargmuesli/creal:8.0.0@sha256:a0c78e1be329ca991ff64b8a89ef9233f87acff50a163dae9e16a3fd71bbd2d7
     volumes: (( prune ))
