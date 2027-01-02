@@ -1,3 +1,9 @@
+## [18.4.2](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.4.1...18.4.2) (2027-01-02)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/dargmuesli/creal-strapi docker tag to v5.1.0 ([#251](https://github.com/dargmuesli/jonas-thelemann_stack/issues/251)) ([1bb0f06](https://github.com/dargmuesli/jonas-thelemann_stack/commit/1bb0f06a7ca4832f4439c7299cea3d890c11bb73))
+
 ## [18.4.1](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.4.0...18.4.1) (2027-01-02)
 
 ### Bug Fixes
