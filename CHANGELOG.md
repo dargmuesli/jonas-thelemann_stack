@@ -1,3 +1,9 @@
+## [18.4.3](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.4.2...18.4.3) (2027-01-02)
+
+### Bug Fixes
+
+* **creal:** keep service hosts and redirect paths with the new domain ([#252](https://github.com/dargmuesli/jonas-thelemann_stack/issues/252)) ([8544c98](https://github.com/dargmuesli/jonas-thelemann_stack/commit/8544c989755dddc09dd9eeab110d510cdb9c5205))
+
 ## [18.4.2](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.4.1...18.4.2) (2027-01-02)
 
 ### Bug Fixes
