@@ -1,3 +1,9 @@
+## [18.4.1](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.4.0...18.4.1) (2027-01-02)
+
+### Bug Fixes
+
+* **creal:** escape regex anchor ([4a157f5](https://github.com/dargmuesli/jonas-thelemann_stack/commit/4a157f5900c346985b52b643efe5119744edea2f))
+
 ## [18.4.0](https://github.com/dargmuesli/jonas-thelemann_stack/compare/18.3.14...18.4.0) (2027-01-02)
 
 ### Features
