@@ -19,10 +19,10 @@ services:
         - traefik.enable=true
         - traefik.http.routers.creal.entryPoints=web
         - traefik.http.routers.creal.middlewares=redirectscheme
-        - traefik.http.routers.creal.rule=Host(`creal.${STACK_DOMAIN}`)
+        - traefik.http.routers.creal.rule=Host(`creal.${STACK_DOMAIN}`) # dargstack:dev-only
         - traefik.http.routers.creal.service=creal # dargstack:dev-only
         - traefik.http.routers.creal-secure.entryPoints=web-secure
-        - traefik.http.routers.creal-secure.rule=Host(`creal.${STACK_DOMAIN}`)
+        - traefik.http.routers.creal-secure.rule=Host(`creal.${STACK_DOMAIN}`) # dargstack:dev-only
         - traefik.http.routers.creal-secure.tls.options=mintls13@file # dargstack:dev-only
         - traefik.http.routers.creal-secure.service=creal # dargstack:dev-only
         - traefik.http.routers.creal-secure-nuxt.entryPoints=nuxt # dargstack:dev-only

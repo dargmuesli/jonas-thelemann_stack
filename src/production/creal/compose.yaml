@@ -3,11 +3,25 @@ services:
     deploy:
       labels:
         - (( append ))
+        - traefik.http.middlewares.creal-redirect-regex.redirectregex.permanent=true
+        - traefik.http.middlewares.creal-redirect-regex.redirectregex.regex=^https?://creal\.jonas-thelemann\.de(/.*)?$
+        - traefik.http.middlewares.creal-redirect-regex.redirectregex.replacement=https://creal.club$$2
+        - traefik.http.routers.creal.rule=Host(`creal.club`)
+        - traefik.http.routers.creal-redirect.entryPoints=web
+        - traefik.http.routers.creal-redirect.middlewares=creal-redirect-regex
+        - traefik.http.routers.creal-redirect.rule=Host(`creal.jonas-thelemann.de`)
+        - traefik.http.routers.creal-redirect-secure.entryPoints=web-secure
+        - traefik.http.routers.creal-redirect-secure.middlewares=creal-redirect-regex
+        - traefik.http.routers.creal-redirect-secure.rule=Host(`creal.jonas-thelemann.de`)
+        - traefik.http.routers.creal-redirect-secure.tls.certresolver=default
         - traefik.http.routers.creal-secure.middlewares=cloudflarewarp
+        - traefik.http.routers.creal-secure.rule=Host(`creal.club`)
         - traefik.http.routers.creal-secure.tls.certresolver=default
       update_config:
         order: start-first
     environment:
+      NUXT_PUBLIC_I18N_BASE_URL: https://creal.club
+      NUXT_PUBLIC_SITE_URL: https://creal.club
       NUXT_PUBLIC_SENTRY_ENVIRONMENT: production
       # Replays record visitors' sessions, which the privacy policy does not cover.
       NUXT_PUBLIC_SENTRY_FEATURES_REPLAY: "false"
